@@ -33,3 +33,18 @@ if __name__ == "__main__":
     median_time, accuracy = evaluate(questions, collection, model)
     print(f"Median retrieval time: {median_time:.2f} ms")
     print(f"Top-5 retrieval accuracy: {accuracy:.2f}")
+
+    metrics_file = '/data/metrics.json'
+    try:
+        with open(metrics_file, 'r') as f:
+            metrics_list = json.load(f)
+    except FileNotFoundError:
+        metrics_list = []
+    metrics_list.append({
+        'task': '3.2',
+        'timestamp': time.time(),
+        'median_retrieval_time_ms': median_time,
+        'top5_accuracy': accuracy
+    })
+    with open(metrics_file, 'w') as f:
+        json.dump(metrics_list, f, indent=2)

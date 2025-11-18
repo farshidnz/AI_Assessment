@@ -3,6 +3,7 @@ from langchain.chat_models import ChatOpenAI
 from tools import search_flights, get_weather, get_attractions
 import os
 import json
+import time
 
 # Assume OPENAI_API_KEY is set in environment
 llm = ChatOpenAI(temperature=0, model="gpt-3.5-turbo")
@@ -66,3 +67,18 @@ if __name__ == "__main__":
     prompt = "Plan a 2-day trip to Auckland for under NZ$500"
     itinerary = plan_trip(prompt)
     print(json.dumps(itinerary, indent=2))
+
+    status = 'success' if 'error' not in itinerary else 'failure'
+    metrics_file = '/data/metrics.json'
+    try:
+        with open(metrics_file, 'r') as f:
+            metrics_list = json.load(f)
+    except FileNotFoundError:
+        metrics_list = []
+    metrics_list.append({
+        'task': '3.3',
+        'timestamp': time.time(),
+        'status': status
+    })
+    with open(metrics_file, 'w') as f:
+        json.dump(metrics_list, f, indent=2)

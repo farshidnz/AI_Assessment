@@ -2,6 +2,7 @@ import os
 import sqlite3
 import time
 import tiktoken
+import json
 from openai import OpenAI
 
 # Environment variables
@@ -77,6 +78,21 @@ def chat_loop():
             latency = (time.time() - start_time) * 1000  # in ms
 
             print(f"[stats] prompt={prompt_tokens} completion={completion_tokens} cost=${cost:.6f} latency={latency:.0f} ms")
+
+            metrics_file = '/data/metrics.json'
+            try:
+                with open(metrics_file, 'r') as f:
+                    metrics_list = json.load(f)
+            except FileNotFoundError:
+                metrics_list = []
+            metrics_list.append({
+                'task': '3.1',
+                'timestamp': time.time(),
+                'latency_ms': latency,
+                'cost_usd': cost
+            })
+            with open(metrics_file, 'w') as f:
+                json.dump(metrics_list, f, indent=2)
 
         except KeyboardInterrupt:
             break

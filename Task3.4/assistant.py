@@ -2,6 +2,8 @@ import openai
 import os
 import subprocess
 import sys
+import json
+import time
 
 openai.api_key = os.getenv('OPENAI_API_KEY')
 
@@ -103,6 +105,19 @@ def main():
         print("-" * 30)
         if success:
             print("✅ SUCCESS: All tests passed!")
+            metrics_file = '/data/metrics.json'
+            try:
+                with open(metrics_file, 'r') as f:
+                    metrics_list = json.load(f)
+            except FileNotFoundError:
+                metrics_list = []
+            metrics_list.append({
+                'task': '3.4',
+                'timestamp': time.time(),
+                'status': 'success'
+            })
+            with open(metrics_file, 'w') as f:
+                json.dump(metrics_list, f, indent=2)
             return
         else:
             print("❌ FAILED: Tests did not pass.")
@@ -110,6 +125,20 @@ def main():
             if attempt < 3:
                 print("🔧 Retrying with error feedback...")
     print("💥 FINAL FAILURE: Could not generate working code after 3 attempts.")
+
+    metrics_file = '/data/metrics.json'
+    try:
+        with open(metrics_file, 'r') as f:
+            metrics_list = json.load(f)
+    except FileNotFoundError:
+        metrics_list = []
+    metrics_list.append({
+        'task': '3.4',
+        'timestamp': time.time(),
+        'status': 'failure'
+    })
+    with open(metrics_file, 'w') as f:
+        json.dump(metrics_list, f, indent=2)
 
 if __name__ == "__main__":
     main()
