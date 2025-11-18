@@ -1,0 +1,22 @@
+[
+  {"question": "What is the full title of the first book in the corpus?", "relevant_chunks": [0, 1]},
+  {"question": "Who wrote Pride and Prejudice?", "relevant_chunks": [2, 3]},
+  {"question": "What is the name of the main character in Pride and Prejudice?", "relevant_chunks": [4, 5]},
+  {"question": "Describe the setting of Pride and Prejudice.", "relevant_chunks": [6, 7]},
+  {"question": "What is the significance of the first ball in Pride and Prejudice?", "relevant_chunks": [8, 9]},
+  {"question": "Who is Mr. Darcy?", "relevant_chunks": [10, 11]},
+  {"question": "What is the plot of Jane Eyre?", "relevant_chunks": [100, 101]},
+  {"question": "Who is the author of Jane Eyre?", "relevant_chunks": [102, 103]},
+  {"question": "What is the main theme in Jane Eyre?", "relevant_chunks": [104, 105]},
+  {"question": "Describe the character of Jane Eyre.", "relevant_chunks": [106, 107]},
+  {"question": "What happens in Moby Dick?", "relevant_chunks": [200, 201]},
+  {"question": "Who is Captain Ahab?", "relevant_chunks": [202, 203]},
+  {"question": "What is the white whale in Moby Dick?", "relevant_chunks": [204, 205]},
+  {"question": "Who wrote Moby Dick?", "relevant_chunks": [206, 207]},
+  {"question": "What is the story of Dracula?", "relevant_chunks": [300, 301]},
+  {"question": "Who is Count Dracula?", "relevant_chunks": [302, 303]},
+  {"question": "What is Frankenstein about?", "relevant_chunks": [400, 401]},
+  {"question": "Who created the monster in Frankenstein?", "relevant_chunks": [402, 403]},
+  {"question": "What is the monster's name in Frankenstein?", "relevant_chunks": [404, 405]},
+  {"question": "Who wrote Frankenstein?", "relevant_chunks": [406, 407]}
+]
